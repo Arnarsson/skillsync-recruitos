@@ -32,6 +32,7 @@ import {
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { WorkflowStepper } from "@/components/WorkflowStepper";
+import { useWorkflowState } from "@/hooks/useWorkflowState";
 
 type SkillTier = "must-have" | "nice-to-have" | "bonus";
 
@@ -349,6 +350,9 @@ function PoolMeter({
 export default function SkillsReviewPage() {
   const router = useRouter();
   const toastShownRef = useRef(false);
+  
+  // Workflow state for browser history support (fixes Linear 7-365)
+  const { navigateToStep, getJobHash, isStale, urlState } = useWorkflowState({ step: 3 });
 
   const [skills, setSkills] = useState<Skill[]>(() => {
     const { skills: initialSkills } = loadSkillsFromStorage();
@@ -384,7 +388,14 @@ export default function SkillsReviewPage() {
         description: "Please complete the intake step first",
       });
     }
-  }, []);
+    
+    // Warn if state might be stale from browser back navigation (7-365 UX)
+    if (isStale) {
+      toast.warning("Job context may have changed", {
+        description: "Skills shown are from a previous session. Consider starting fresh from Job Intake.",
+      });
+    }
+  }, [isStale]);
 
   // Fetch preview
   const fetchPreview = useCallback(
@@ -544,8 +555,14 @@ export default function SkillsReviewPage() {
 
     localStorage.setItem("apex_skills_config", JSON.stringify(skillsConfig));
     toast.success("Skills saved");
-    router.push("/search");
-  }, [skills, customSkills, router]);
+    
+    // Use workflow navigator for proper history.pushState support (fixes 7-365)
+    navigateToStep('PIPELINE', { 
+      skillsComplete: true, 
+      intakeComplete: urlState.intakeComplete,
+      jobHash: getJobHash() 
+    });
+  }, [skills, customSkills, navigateToStep, urlState.intakeComplete, getJobHash]);
 
   const hasChanges =
     JSON.stringify(skills) !== JSON.stringify(originalSkills) ||
