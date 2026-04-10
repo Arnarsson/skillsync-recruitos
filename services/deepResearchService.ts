@@ -22,7 +22,6 @@ import type {
 
 // ===== CONSTANTS =====
 
-const CACHE_KEY_PREFIX = 'recruitos_deep_research_';
 const JOBS_CACHE_KEY = 'recruitos_deep_research_jobs';
 
 // Helper to safely get env vars or localStorage

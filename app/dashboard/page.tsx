@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -14,11 +14,8 @@ import {
   UserCheck,
   TrendingUp,
   DollarSign,
-  Activity,
   BarChart3,
-  ArrowUpRight,
   ArrowRight,
-  Sparkles,
   Calendar,
   Coins,
   CreditCard,
@@ -32,17 +29,12 @@ import {
   XAxis,
   YAxis,
   Tooltip,
-  LineChart,
-  Line,
-  PieChart,
-  Pie,
   Cell,
 } from "recharts";
 import {
   getCurrentPlan,
   getPricingPlan,
   getUsageRecord,
-  getRemainingUsage,
   calculateCostAnalytics,
   type CostAnalytics,
 } from "@/lib/pricing";
@@ -73,23 +65,18 @@ function getHireTrackingFromStorage(): HireTracking {
 }
 
 export default function DashboardPage() {
-  const { credits, unlimited, plan: creditPlan, loading: creditsLoading } = useCredits();
+  const { credits, unlimited, plan: creditPlan } = useCredits();
 
   // Use lazy initializers to read from localStorage synchronously
-  const [plan, setPlan] = useState<ReturnType<typeof getPricingPlan>>(() => {
+  const [plan] = useState<ReturnType<typeof getPricingPlan>>(() => {
     if (typeof window === 'undefined') return undefined;
     const currentPlanId = getCurrentPlan();
     return getPricingPlan(currentPlanId);
   });
-  const [usage, setUsage] = useState<ReturnType<typeof getUsageRecord>>(getUsageRecord);
-  const [hireTracking, setHireTracking] = useState<HireTracking>(() =>
+  const [usage] = useState<ReturnType<typeof getUsageRecord>>(getUsageRecord);
+  const [hireTracking] = useState<HireTracking>(() =>
     getHireTrackingFromStorage()
   );
-
-  const remaining = useMemo(() => {
-    if (!plan || !usage) return null;
-    return getRemainingUsage(usage, plan);
-  }, [plan, usage]);
 
   const analytics = useMemo((): CostAnalytics => {
     return calculateCostAnalytics(
@@ -118,14 +105,6 @@ export default function DashboardPage() {
     { name: 'Interview', value: hireTracking.interviews || 15, fill: '#a855f7' },
     { name: 'Hired', value: hireTracking.hires || 3, fill: '#22c55e' },
   ];
-
-  const usagePercent = useMemo(() => {
-    if (!plan || !usage) return 0;
-    if (plan.credits === 'unlimited') return 0;
-    const total = typeof plan.credits === 'number' ? plan.credits : 0;
-    if (total === 0) return 0;
-    return Math.round((usage.searches / total) * 100);
-  }, [plan, usage]);
 
   return (
     <div className="min-h-screen pt-20 sm:pt-24 pb-16 px-4">

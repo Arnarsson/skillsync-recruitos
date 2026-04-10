@@ -16,7 +16,7 @@ export interface CreditState {
  * Hook to fetch and manage the current user's credit balance.
  */
 export function useCredits() {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const [state, setState] = useState<CreditState>({
     credits: 0,
     plan: "FREE",

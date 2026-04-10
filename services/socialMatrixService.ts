@@ -24,18 +24,12 @@ import {
   type GitHubConnectionPath,
 } from './githubConnectionService';
 
-import { buildNetworkGraph } from './networkAnalysisService';
-import type { NetworkGraph } from '@/types';
-
 import type {
   SocialMatrix,
   MatrixNode,
   MatrixEdge,
   ConnectionPath,
   ConnectionDegreeResult,
-  MatrixNodeSource,
-  MatrixEdgeType,
-  VerificationStatus,
 } from '@/types/socialMatrix';
 
 // ===== CACHE CONSTANTS =====
@@ -450,7 +444,7 @@ function findPaths(
   return paths;
 }
 
-function generatePathExplanation(nodes: MatrixNode[], edges: MatrixEdge[]): string {
+function generatePathExplanation(nodes: MatrixNode[], _edges: MatrixEdge[]): string {
   if (nodes.length === 2) {
     return `Direct connection to ${nodes[1].name}`;
   }

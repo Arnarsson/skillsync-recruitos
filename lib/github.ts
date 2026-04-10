@@ -1,6 +1,6 @@
 import { Octokit } from "@octokit/rest";
 import { extractLocation } from "./search/locationNormalizer";
-import { extractSkill, getGitHubLanguage } from "./search/skillNormalizer";
+import { extractSkill } from "./search/skillNormalizer";
 import { parseExperience, removeExperienceTerms, type ExperienceInfo } from "./search/experienceParser";
 import { filterStopWords } from "./search/constants";
 
@@ -296,19 +296,6 @@ export async function getUserProfile(
     console.error("GitHub profile error:", error);
     return null;
   }
-}
-
-// Extract programming languages from query
-function extractLanguages(queryParts: string[]): string[] {
-  const knownLanguages = [
-    "javascript", "typescript", "python", "rust", "go", "java",
-    "ruby", "php", "c", "cpp", "csharp", "swift", "kotlin",
-    "react", "vue", "angular", "node", "nodejs", "deno",
-  ];
-
-  return queryParts.filter((part) =>
-    knownLanguages.includes(part.toLowerCase())
-  );
 }
 
 // Extract skills from repositories
@@ -680,10 +667,6 @@ export async function detectActivitySignals(
     const recentEvents = events.filter(e =>
       new Date(e.created_at || '') > sevenDaysAgo
     );
-    const monthEvents = events.filter(e =>
-      new Date(e.created_at || '') > thirtyDaysAgo
-    );
-
     result.recentActivityCount = recentEvents.length;
 
     // Activity trend analysis
@@ -763,7 +746,7 @@ export async function detectActivitySignals(
 export async function calculateEngagementScore(
   username: string,
   accessToken?: string,
-  targetLocation?: string
+  _targetLocation?: string
 ): Promise<EngagementScore> {
   const octokit = createOctokit(accessToken);
 

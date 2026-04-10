@@ -375,7 +375,7 @@ function computeTechnicalProfile(input: PersonalityInput): PersonalityDimension 
 // ─── 5. Initiative ──────────────────────────────────────────────────
 
 function computeInitiative(input: PersonalityInput): PersonalityDimension {
-  const { repos, user, deepAnalysis } = input;
+  const { repos, deepAnalysis } = input;
   const traits: PersonalityTrait[] = [];
 
   // Original repos created (not forks)

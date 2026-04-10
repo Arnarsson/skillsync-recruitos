@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
-import TeamTailorService, { RecruitOSProfile } from '@/lib/teamtailor';
+import TeamTailorService from '@/lib/teamtailor';
 
 /**
  * POST /api/teamtailor/export

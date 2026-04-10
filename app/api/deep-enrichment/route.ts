@@ -106,7 +106,6 @@ export async function POST(request: NextRequest) {
     console.log("[Deep Enrichment] Complete in", duration, "ms");
 
     // Determine status
-    const hasAnyData = github || linkedin?.matches?.length || website || talks?.hasTalks;
     const allComplete =
       githubResult.status === "fulfilled" &&
       linkedInResult.status === "fulfilled" &&

@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 // BrightData Web Scraper API - Trigger a LinkedIn profile scrape
 export async function POST(request: NextRequest) {
   try {
-    const { apiKey: clientApiKey, url, dataset } = await request.json();
+    const { apiKey: clientApiKey, url } = await request.json();
 
     // Use server-side env var, fallback to client-provided key
     const apiKey = process.env.BRIGHTDATA_API_KEY || clientApiKey;

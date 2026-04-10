@@ -1,17 +1,15 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { useAdmin } from "@/lib/adminContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { toast } from "sonner";
 import {
-  Briefcase,
   Link as LinkIcon,
   FileText,
   Loader2,
@@ -22,14 +20,13 @@ import {
   Linkedin,
   Users,
   Target,
-  MessageSquare,
   FlaskConical,
   Coins,
   Check,
   X,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
-import { validateLinkedInUrl, normalizeLinkedInUrl, type LinkedInValidationResult } from "@/lib/urlNormalizer";
+import { validateLinkedInUrl, type LinkedInValidationResult } from "@/lib/urlNormalizer";
 import { WorkflowStepper } from "@/components/WorkflowStepper";
 import { useWorkflowState } from "@/hooks/useWorkflowState";
 import { hashJobContext } from "@/lib/workflowState";
@@ -60,7 +57,6 @@ Requirements:
 // Loading steps are now translated via t() calls
 
 export default function IntakePage() {
-  const router = useRouter();
   const { isAdmin } = useAdmin();
   const { t } = useLanguage();
   

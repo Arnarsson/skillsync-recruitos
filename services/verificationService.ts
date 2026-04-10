@@ -10,7 +10,6 @@ import type {
   VerificationResult,
   SourceVerification,
   VerificationStatus,
-  ADMISSION_THRESHOLDS,
 } from '@/types/socialMatrix';
 
 // ===== ADMISSION THRESHOLDS =====

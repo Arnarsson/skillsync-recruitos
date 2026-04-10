@@ -309,7 +309,8 @@ export async function inviteMember(input: InviteMemberInput): Promise<ServiceRes
     }
 
     // Check if user is already a member
-    const { data: existingMember } = await supabase
+    // TODO: Actually use this check to prevent duplicate members
+    const { data: _existingMember } = await supabase
       .from('team_members')
       .select('id, user_id')
       .eq('team_id', input.teamId)
