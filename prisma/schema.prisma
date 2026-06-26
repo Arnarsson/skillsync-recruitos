@@ -91,6 +91,42 @@ model CreditLedger {
   @@index([createdAt])
 }
 
+/// A hiring company imported from an external lead source (e.g. Lead Agent).
+/// Closes the flywheel: Lead Agent exports HOT hiring companies → RecruitOS
+/// ingests them here as intake-ready records. Deduped on normalizedName so
+/// re-importing the same company is idempotent.
+model ImportedLead {
+  id             String   @id @default(cuid())
+
+  // Dedup key — lowercased, punctuation/whitespace-collapsed company name.
+  normalizedName String   @unique
+
+  // Raw lead fields (mirror of the ingest contract).
+  companyName    String
+  domain         String?
+  contactName    String?
+  contactEmail   String?
+  openRole       String?
+  hiringSignal   String?  // outreach angle / hiring signal
+
+  // Provenance.
+  source         String   @default("lead-agent")
+  leadAgentId    String?  // upstream id, if the exporter supplies one
+  scrapedAt      DateTime?
+
+  // The RecruitOS intake/calibration "job context" derived from this lead.
+  // Same shape the intake UI persists to localStorage as `apex_job_context`
+  // (title, company, requiredSkills, preferredSkills, experienceLevel,
+  //  location, summary). Stored as JSON so the existing pipeline can consume it.
+  intakeContext  Json
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([source])
+  @@index([createdAt])
+}
+
 enum Plan {
   FREE
   STARTER
